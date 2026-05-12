@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Catalyst FCTA CBT Promotion Mock Exam - FR 2</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #064e3b, #047857, #10b981);
+      color: white;
+      padding: 24px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      text-align: center;
+    }
+    .header-card h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .header-card h2 {
+      margin: 8px 0 0;
+      font-size: 23px;
+      font-weight: 700;
+    }
+    .header-details {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.14);
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .header-details p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #111827;
+      border-radius: 10px;
+      font-size: 18px;
+      margin: 12px 0 18px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #047857;
+      color: white;
+      margin: 5px;
+      font-weight: 600;
+    }
+    button.secondary { background: #374151; }
+    button.danger { background: #b91c1c; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .timer {
+      background: #065f46;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.14);
+    }
+    .progress {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 100px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: #047857;
+      transition: width .3s ease;
+    }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .option input { width: auto; margin: 3px 0 0; }
+    .action-row { margin-top: 16px; }
+    .palette-card {
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      box-shadow: none;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .nav-grid button {
+      margin: 0;
+      padding: 9px 0;
+      font-size: 14px;
+      background: #d1d5db;
+      color: #111827;
+    }
+    .nav-grid button.answered { background: #16a34a; color: white; }
+    .nav-grid button.current { outline: 3px solid #111827; }
+    .result-head {
+      background: #ecfdf5;
+      border-left: 6px solid #047857;
+    }
+    .review-card { border-left: 5px solid #d1d5db; }
+    .correct { color: #15803d; font-weight: bold; }
+    .wrong { color: #b91c1c; font-weight: bold; }
+    .correct-option {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+    .wrong-option {
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+    .hidden { display: none; }
+    @media (max-width: 560px) {
+      .container { padding: 16px 10px 70px; }
+      .card, .header-card { padding: 18px; }
+      .header-card h1 { font-size: 28px; }
+      .header-card h2 { font-size: 19px; }
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="loginScreen">
+      <div class="header-card">
+        <h1>TEAM CATALYST</h1>
+        <h2>FCTA CBT PROMOTION MOCK EXAM</h2>
+        <div class="header-details">
+          <p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p>
+          <p><strong>Powered by:</strong> Team Catalyst</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Financial Regulations 2009 — CBT-FR 2</h2>
+        <p>Enter your name to begin the 70-question Financial Regulations mock examination.</p>
+        <p><strong>Note:</strong> You may attempt this practice CBT as many times as you wish.</p>
+        <input id="studentName" placeholder="Enter your name" />
+        <button onclick="startExam()">Start Exam</button>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div class="header-card">
+        <h1>TEAM CATALYST</h1>
+        <h2>FCTA CBT PROMOTION MOCK EXAM</h2>
+        <div class="header-details">
+          <p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p>
+          <p><strong>Powered by:</strong> Team Catalyst</p>
+        </div>
+      </div>
+
+      <div class="topbar">
+        <div>
+          <h2>Financial Regulations 2009 — CBT-FR 2</h2>
+          <strong id="studentLabel"></strong>
+        </div>
+        <div class="timer" id="timer">45:00</div>
+      </div>
+
+      <div class="progress"><div id="progressInner" class="progress-inner"></div></div>
+
+      <div class="card">
+        <p><strong id="questionCounter"></strong> <span style="float:right">1 point</span></p>
+        <h2 id="questionText"></h2>
+        <div id="optionsBox"></div>
+
+        <div class="action-row">
+          <button class="secondary" onclick="previousQuestion()">Previous</button>
+          <button onclick="nextQuestion()">Next</button>
+          <button class="danger" onclick="finishExam()">Finish Exam</button>
+        </div>
+
+        <div class="card palette-card">
+          <h3>Question Palette</h3>
+          <p>Green means answered. Grey means unanswered.</p>
+          <div id="questionPalette" class="nav-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden"></section>
+  </div>
+
+<script>
+const baseQuestions = [
+  {
+    "q": "A Ministry receives approval to settle a contractor’s invoice, but the vote book shows insufficient uncommitted balance under the relevant sub-head. The service was genuinely rendered and certified. The most correct action is to:",
+    "options": [
+      "process payment since certification confirms value received",
+      "charge the payment temporarily to a related sub-head with available balance",
+      "defer payment until proper budgetary provision or authority is secured",
+      "pay from imprest and retire it when funds are released"
+    ],
+    "answer": 2,
+    "explanation": "Certification does not override vote control. Expenditure must not be incurred or paid without available provision under the proper head and sub-head."
+  },
+  {
+    "q": "A Revenue Collector receives cash late on Friday after banking hours. Under FR discipline, the strongest control response is to:",
+    "options": [
+      "keep the cash personally and bank it Monday morning",
+      "record it immediately, secure it officially, and pay into the approved bank account at the earliest opportunity",
+      "use it to meet urgent departmental petty expenses and replace it before banking",
+      "hand it to the cashier without receipt because it is after banking hours"
+    ],
+    "answer": 1,
+    "explanation": "Public revenue must be promptly recorded and banked intact. Using collections for expenditure breaches gross revenue accounting."
+  },
+  {
+    "q": "An officer argues that since his department generated revenue internally, it may retain part of the collections to repair its vehicles. The best FR-based response is that:",
+    "options": [
+      "revenue may be retained if the Accounting Officer approves",
+      "retention is allowed only where the expenditure benefits the revenue source",
+      "all collections must first be paid gross into the proper government account unless lawful retention authority exists",
+      "internally generated revenue belongs to the collecting department until Treasury calls for it"
+    ],
+    "answer": 2,
+    "explanation": "Revenue collection and expenditure authority are separate. Departments cannot spend collections merely because they generated them."
+  },
+  {
+    "q": "A payment voucher is supported by LPO, invoice, store receipt voucher, and certificate of job completion. The key remaining control before payment is:",
+    "options": [
+      "ensuring the contractor is personally known to the Accounting Officer",
+      "confirming that the expenditure was included in the previous year’s budget",
+      "ensuring cash is available in any ministry bank account",
+      "pre-payment audit, vote availability, proper classification, and authorization"
+    ],
+    "answer": 3,
+    "explanation": "Supporting documents alone are insufficient. Payment must pass audit, vote, classification, and approval controls."
+  },
+  {
+    "q": "A Head of Department splits one procurement into four smaller claims to remain within approval limit. The most accurate conclusion is that:",
+    "options": [
+      "the action is improper because it defeats expenditure and procurement control",
+      "it is acceptable if the total amount is eventually disclosed",
+      "it is acceptable where delay would affect service delivery",
+      "it is only irregular if the contractor complains"
+    ],
+    "answer": 0,
+    "explanation": "Splitting expenditure to evade approval limits is a control breach and may create accountability consequences."
+  },
+  {
+    "q": "A self-accounting unit is most properly distinguished by its authority to:",
+    "options": [
+      "ignore Treasury circulars once it has internal auditors",
+      "maintain separate accounting records and render accounts directly under Treasury control",
+      "spend revenue directly without appropriation",
+      "appoint its own Accountant-General"
+    ],
+    "answer": 1,
+    "explanation": "Self-accounting status concerns accounting and reporting responsibility, not independence from Treasury rules. Internal audit is also a key control requirement for such units."
+  },
+  {
+    "q": "In vote control, the most dangerous error is not merely wrong arithmetic but:",
+    "options": [
+      "failure to record commitments before payment is due",
+      "using blue ink instead of black ink",
+      "filing vouchers monthly instead of weekly",
+      "allowing internal audit to inspect vote books"
+    ],
+    "answer": 0,
+    "explanation": "Vote control must capture commitments, not only actual payments. Otherwise, an apparently free balance may already be committed."
+  },
+  {
+    "q": "An advance granted for official duty remains unretired after the due date. The most appropriate first control action is to:",
+    "options": [
+      "grant another advance because official duty is continuous",
+      "convert it automatically to salary advance",
+      "issue reminder and initiate recovery/sanction in line with regulations",
+      "write it off as below-the-line expenditure"
+    ],
+    "answer": 2,
+    "explanation": "Advances are accountable funds. Failure to retire them triggers recovery and possible disciplinary treatment."
+  },
+  {
+    "q": "A standing imprest holder uses part of the imprest to pay hotel bills for a visiting delegation because the vote for hospitality is exhausted. The correct assessment is that:",
+    "options": [
+      "it is acceptable because imprest is for urgent spending",
+      "it is acceptable if receipts are attached",
+      "it is wrong because imprest does not cure absence of vote provision or authority",
+      "it is wrong only if the amount exceeds the imprest ceiling"
+    ],
+    "answer": 2,
+    "explanation": "Imprest is a cash mechanism, not an alternative appropriation. It cannot be used to bypass vote control."
+  },
+  {
+    "q": "A Ministry opens a bank account for donor funds without Treasury approval because the project has urgent timelines. The best FR interpretation is that:",
+    "options": [
+      "urgency justifies the account if the donor requested it",
+      "the account is irregular unless opened with proper authority and control",
+      "donor accounts are outside government banking regulations",
+      "only recurrent accounts require Treasury approval"
+    ],
+    "answer": 1,
+    "explanation": "Government bank accounts require proper authorization, even where funds are donor-related or project-specific."
+  },
+  {
+    "q": "An Internal Auditor discovers that stores received were never entered in the store ledger but were used immediately. The most appropriate audit concern is:",
+    "options": [
+      "absence of control trail over government stores",
+      "excess stationery consumption",
+      "delay in procurement planning",
+      "poor contractor relationship"
+    ],
+    "answer": 0,
+    "explanation": "Stores must be brought on charge before issue. Immediate use does not remove the need for documentary control."
+  },
+  {
+    "q": "Above-the-line expenditure is best tested in practice by asking whether the transaction:",
+    "options": [
+      "affects below-the-line suspense balances only",
+      "is a personal advance recoverable from an officer",
+      "is chargeable to approved expenditure heads in the budget",
+      "is excluded from all financial statements"
+    ],
+    "answer": 2,
+    "explanation": "Above-the-line items are budgetary revenue and expenditure transactions, unlike below-the-line items such as advances, deposits, and suspense accounts."
+  },
+  {
+    "q": "A suspense account has carried unreconciled balances for several years. The most correct concern is that:",
+    "options": [
+      "suspense accounts are illegal in all cases",
+      "long-outstanding below-the-line balances may conceal misclassification, fraud, or weak reconciliation",
+      "suspense accounts automatically become revenue after one year",
+      "only external auditors may question suspense balances"
+    ],
+    "answer": 1,
+    "explanation": "Below-the-line accounts may be legitimate temporarily, but prolonged unreconciled balances undermine accountability."
+  },
+  {
+    "q": "A payroll officer continues payment to an officer transferred out because the IPPIS update was delayed. The best control conclusion is that:",
+    "options": [
+      "payment is valid until the receiving ministry objects",
+      "payment may continue if the officer is still in federal service",
+      "payroll records may be corrected at year-end",
+      "failure to promptly update payroll creates irregular payment and recovery risk"
+    ],
+    "answer": 3,
+    "explanation": "Payroll administration requires timely personnel and establishment control. Salary must correspond to actual posting and entitlement."
+  },
+  {
+    "q": "An officer due for retirement remains on payroll after retirement date because his pension papers are incomplete. The most accurate position is:",
+    "options": [
+      "salary should stop when salary entitlement legally ends, while pension processing follows separately",
+      "salary should continue until pension is approved",
+      "salary should be converted into pension automatically",
+      "the Accounting Officer may approve salary continuation for humanitarian reasons"
+    ],
+    "answer": 0,
+    "explanation": "Pension delay does not justify continued salary where salary entitlement has ceased."
+  },
+  {
+    "q": "A Board of Survey is convened mainly to:",
+    "options": [
+      "punish officers who lost government property",
+      "approve new procurement thresholds",
+      "examine, verify, and recommend disposal or treatment of unserviceable, obsolete, or surplus items",
+      "replace internal audit in stores matters"
+    ],
+    "answer": 2,
+    "explanation": "A Board of Survey is primarily fact-finding and recommendatory on the condition and disposal of assets/stores."
+  },
+  {
+    "q": "A Board of Enquiry into loss of government funds should be concerned most with:",
+    "options": [
+      "only whether money is eventually refunded",
+      "facts, responsibility, negligence, system weakness, and recommended recovery or sanction",
+      "whether the officer involved is popular in the department",
+      "replacing police investigation in all cases"
+    ],
+    "answer": 1,
+    "explanation": "Refund alone may not end accountability. The enquiry must establish responsibility and control failure."
+  },
+  {
+    "q": "An Accounting Officer claims he is not liable for irregular expenditure because the Director of Finance and Accounts processed the payment. The strongest FR response is that:",
+    "options": [
+      "responsibility is fully transferred to the DFA once payment is made",
+      "internal audit alone bears responsibility after pre-payment audit",
+      "Accounting Officer remains ultimately responsible for financial management and control of the ministry",
+      "liability rests only on the cashier who released funds"
+    ],
+    "answer": 2,
+    "explanation": "Delegation of duties does not remove the Accounting Officer’s overall responsibility for public funds and resources."
+  },
+  {
+    "q": "A payment voucher is correctly prepared but charged to the wrong economic code. The most serious implication is that:",
+    "options": [
+      "the expenditure may distort classification, reporting, and budget control even if the payment itself is genuine",
+      "the voucher is valid because the total ministry allocation is unaffected",
+      "classification errors matter only during audit query season",
+      "the officer may correct it verbally during reconciliation"
+    ],
+    "answer": 0,
+    "explanation": "Correct classification is part of expenditure control. Misclassification can conceal overspending or distort accounts."
+  },
+  {
+    "q": "Where government funds are lost through negligence, the most appropriate FR consequence is usually:",
+    "options": [
+      "automatic promotion deferment only",
+      "warning letter without recovery",
+      "recovery only if the officer admits liability",
+      "recovery from the responsible officer and possible disciplinary action"
+    ],
+    "answer": 3,
+    "explanation": "Losses of public funds or stores may attract recovery and disciplinary consequences, especially where negligence or misconduct is established."
+  },
+  {
+    "q": "A ministry vehicle is damaged while being used for an unauthorized private journey. The most correct treatment is:",
+    "options": [
+      "investigate, determine responsibility, and recover loss where negligence or unauthorized use is established",
+      "repair from public funds because the vehicle is government property",
+      "write off the loss because accidents are normal operational risks",
+      "charge the cost to transport vote without enquiry"
+    ],
+    "answer": 0,
+    "explanation": "Unauthorized use changes the accountability position. Government bears official risks, not private misuse."
+  },
+  {
+    "q": "A revenue collector issues temporary handwritten receipts because official receipt booklets are exhausted. Collections are later entered into the cash book. The best assessment is that:",
+    "options": [
+      "later cash book entry regularizes the defect",
+      "the action is acceptable if no money is missing",
+      "the use of unauthorized receipts weakens revenue control and may constitute an accounting offence",
+      "it is acceptable during emergencies without reporting"
+    ],
+    "answer": 2,
+    "explanation": "Revenue must be acknowledged with authorized accountable documents. Informal receipts create serious control risk."
+  },
+  {
+    "q": "In deciding whether an expenditure should be treated as capital or recurrent, the most reliable consideration is:",
+    "options": [
+      "whether the supplier is a registered company",
+      "whether payment is made by cheque or electronic transfer",
+      "whether the approving officer is GL 15 or above",
+      "the nature and purpose of the expenditure, especially asset creation versus routine operations"
+    ],
+    "answer": 3,
+    "explanation": "Classification depends on substance, not payment mode, supplier identity, or officer grade."
+  },
+  {
+    "q": "A ministry receives an audit query on payment made without internal audit certification. The DFA replies that the Accounting Officer verbally approved the payment. The most correct position is that:",
+    "options": [
+      "verbal approval does not replace mandatory control documentation and audit process",
+      "Accounting Officer approval cures all procedural defects",
+      "the payment is valid once the contractor has completed the job",
+      "internal audit certification is optional where funds are available"
+    ],
+    "answer": 0,
+    "explanation": "Proper documentation, authorization, audit checks, and vote control must be evidenced. Verbal approval is not sufficient."
+  },
+  {
+    "q": "A retiring imprest holder hands over cash balance to his successor without formal retirement or handover documentation. The best conclusion is that:",
+    "options": [
+      "handover to a successor automatically retires the imprest",
+      "the transaction is acceptable if the successor signs privately",
+      "the imprest remains accountable against the original holder until properly retired and documented",
+      "the cashier becomes liable immediately after physical receipt"
+    ],
+    "answer": 2,
+    "explanation": "Accountable funds remain the responsibility of the holder until formally retired, transferred, and acknowledged through approved records."
+  },
+  {
+    "q": "During quarterly expenditure review, an Accountant discovers that several commitments already evidenced by duly issued Local Purchase Orders were omitted from the vote book, thereby presenting an apparently healthy balance. Before any additional approval is sought, the most defensible FR position is that:",
+    "options": [
+      "commitments become chargeable only after suppliers submit invoices",
+      "available balance for expenditure control purposes has already been understated",
+      "omission is immaterial since no cash has left government account",
+      "the omission affects procurement records only, not vote control"
+    ],
+    "answer": 1,
+    "explanation": "Vote control is commitment-based, not merely cash-based. Failure to capture commitments can lead to over-expenditure despite apparent balances."
+  },
+  {
+    "q": "A Director authorises emergency repairs on a government generator without prior warrant release because prolonged outage threatened sensitive records. The contractor completed the work properly. In regularising the transaction, the strongest control concern is whether:",
+    "options": [
+      "the contractor used genuine spare parts",
+      "emergency circumstances existed alone",
+      "expenditure authority and budgetary backing were properly established notwithstanding urgency",
+      "the Internal Auditor subsequently endorsed the voucher"
+    ],
+    "answer": 2,
+    "explanation": "Urgency may justify procedural acceleration, but it does not extinguish appropriation, warrant, and expenditure control requirements."
+  },
+  {
+    "q": "An officer retired from service three months earlier, yet his name remained on nominal roll because the Establishment Unit failed to communicate his exit to Accounts. Salary continued to be paid and partly withdrawn. Responsibility under public financial accountability would most appropriately attach to:",
+    "options": [
+      "the retired officer alone because he withdrew the funds",
+      "the Accounts Unit alone because payment originated there",
+      "the Establishment Unit alone because nominal roll management belongs to it",
+      "multiple control points, including personnel, payroll, and supervisory failures"
+    ],
+    "answer": 3,
+    "explanation": "Payroll administration depends on integrated controls. Failure across Establishment, Accounts, and supervision may create shared responsibility."
+  },
+  {
+    "q": "A Ministry uses money collected from auction of boarded vehicles to settle transport running costs before remitting the balance to government account. The most accurate interpretation is that:",
+    "options": [
+      "the transaction is acceptable because the proceeds originated from transport assets",
+      "net remittance is sufficient once supporting records exist",
+      "proceeds should ordinarily be treated as government revenue and paid intact unless specific retention authority exists",
+      "auction proceeds automatically constitute departmental internally generated revenue"
+    ],
+    "answer": 2,
+    "explanation": "Government revenues are generally accounted for gross, not netted against expenditure, except where lawful retention arrangements exist."
+  },
+  {
+    "q": "An Internal Auditor raises objection to a payment because the expenditure appears properly approved but economically wasteful. The Accounting Officer insists that audit should concern only procedural compliance. Under public finance control philosophy, the auditor’s concern is strongest where:",
+    "options": [
+      "audit responsibility includes safeguarding economy and propriety of expenditure",
+      "Internal Audit may overrule all approved payments automatically",
+      "wastefulness becomes relevant only after external audit report",
+      "propriety considerations apply only to capital expenditure"
+    ],
+    "answer": 0,
+    "explanation": "Internal audit extends beyond arithmetic correctness into propriety, economy, and compliance with public interest principles."
+  },
+  {
+    "q": "A self-accounting agency maintains several project accounts with commercial banks. Monthly reconciliation is repeatedly delayed because “project implementation is ongoing.” The most technically damaging implication is that:",
+    "options": [
+      "reconciliation delay affects only banking relationship",
+      "unreconciled balances weaken reliability of government financial records and conceal possible irregularities",
+      "project accounts are exempt from normal Treasury reconciliation standards",
+      "reconciliation becomes compulsory only at financial year-end"
+    ],
+    "answer": 1,
+    "explanation": "Bank reconciliation is a core treasury control. Persistent delays undermine accountability and fraud detection."
+  },
+  {
+    "q": "A Ministry discovers that a cashier consistently delays posting revenue collections into the cash book until after banking. The practice appears harmless because no shortages were detected. The best FR assessment is that:",
+    "options": [
+      "banking alone satisfies accountability requirements",
+      "delayed recording weakens audit trail and compromises completeness control over collections",
+      "cash books are secondary records where bank tellers exist",
+      "the practice is acceptable if supervised by the Chief Accountant"
+    ],
+    "answer": 1,
+    "explanation": "Revenue must be promptly recorded and traceable. Delay in recording creates opportunity for concealment or temporary diversion."
+  },
+  {
+    "q": "A Board of Enquiry investigating missing stores concludes that records were properly maintained but physical verification revealed long-term unauthorized issues without store issue vouchers. The most probable systemic weakness is failure of:",
+    "options": [
+      "procurement planning",
+      "annual budgeting",
+      "segregation of custody and authorization controls",
+      "warrant issuance procedures"
+    ],
+    "answer": 2,
+    "explanation": "Unauthorized store issues often indicate breakdown between custody, authorization, and documentation functions."
+  },
+  {
+    "q": "A senior officer argues that below-the-line transactions are less important because they do not affect budget performance directly. From Treasury control perspective, this position is defective primarily because:",
+    "options": [
+      "below-the-line items may involve recoverable public funds requiring strict accountability",
+      "below-the-line transactions are always expenditure items in disguise",
+      "below-the-line balances are ignored during final accounts preparation",
+      "Treasury recognizes only above-the-line balances during audit"
+    ],
+    "answer": 0,
+    "explanation": "Advances, deposits, suspense accounts, and other below-the-line items involve public assets and liabilities requiring full accountability."
+  },
+  {
+    "q": "During inspection, auditors discover that several officers repeatedly receive fresh advances despite outstanding retirements from earlier assignments. The strongest inference against the approving authority is that:",
+    "options": [
+      "retirement timelines are merely administrative targets",
+      "operational efficiency justifies overlapping advances",
+      "control over accountable advances has substantially weakened",
+      "advances cease to be public funds once approved"
+    ],
+    "answer": 2,
+    "explanation": "Releasing new advances before retirement of previous ones is a classic indicator of poor financial discipline and weak controls."
+  },
+  {
+    "q": "A Ministry receives an allocation for training expenditure but charges purchase of office furniture to the same sub-head on the ground that the training hall needed furnishing. The most appropriate audit conclusion is that:",
+    "options": [
+      "expenditure purpose determines classification more than convenience of use",
+      "any expenditure connected indirectly with training is admissible",
+      "sub-head flexibility belongs solely to the Accounting Officer",
+      "furniture purchases are always recurrent expenditure regardless of context"
+    ],
+    "answer": 0,
+    "explanation": "Expenditure must be charged to the proper head/sub-head reflecting its true economic purpose."
+  },
+  {
+    "q": "An officer responsible for stores verification signs completion certificates for supplies never physically inspected because “the supplier is reputable.” Under accountability principles, the most serious exposure created is:",
+    "options": [
+      "delayed asset capitalization",
+      "procedural irregularity without financial implication",
+      "possible payment for unverified government assets or fictitious supply",
+      "supplier over-familiarity only"
+    ],
+    "answer": 2,
+    "explanation": "Certification without verification undermines the assurance that government actually received value paid for."
+  },
+  {
+    "q": "A Ministry retains dormant bank accounts from completed projects because closing them “may be administratively inconvenient.” Treasury concern would most strongly relate to:",
+    "options": [
+      "reduced banking competition",
+      "accumulation of uncontrolled balances susceptible to misuse or concealment",
+      "inability to process future contracts quickly",
+      "inconvenience during annual audit visits"
+    ],
+    "answer": 1,
+    "explanation": "Dormant accounts create accountability and control risks, including unauthorized transactions and concealment of funds."
+  },
+  {
+    "q": "Following a Board of Survey recommendation, unserviceable items were disposed of without updating the asset register. Several months later, audit queries missing assets. The best defence available to the Ministry would depend primarily on:",
+    "options": [
+      "oral evidence from disposal committee members",
+      "existence of duly approved disposal documentation linked to asset records",
+      "whether auction proceeds exceeded reserve price",
+      "confirmation from the benefiting buyer"
+    ],
+    "answer": 1,
+    "explanation": "Disposal actions must flow through documented approval and asset register adjustments to preserve accountability trail."
+  },
+  {
+    "q": "An Accounting Officer discovers that an officer deliberately misclassified recurrent maintenance expenditure as capital expenditure to avoid exhausting recurrent vote provision. The most accurate characterization is that the act:",
+    "options": [
+      "constitutes only a budgeting error without accountability implications",
+      "is permissible where total ministry allocation remains unexhausted",
+      "may amount to financial misrepresentation and breach of expenditure control",
+      "becomes acceptable if disclosed during audit inspection"
+    ],
+    "answer": 2,
+    "explanation": "Deliberate misclassification distorts financial reporting and circumvents legislative expenditure controls."
+  },
+  {
+    "q": "A department uses standing imprest to settle repetitive monthly utility bills because processing normal vouchers “takes too long.” The strongest objection under FR is that:",
+    "options": [
+      "utility expenditure should never be paid in cash",
+      "imprest is intended for minor, incidental, and authorized expenditures, not routine substitution for standard payment process",
+      "utility bills qualify automatically as emergency expenditure",
+      "imprest may only be used during first quarter of the year"
+    ],
+    "answer": 1,
+    "explanation": "Standing imprest is not designed to replace established expenditure processing systems for recurring obligations."
+  },
+  {
+    "q": "A Ministry delayed recording liabilities incurred near year-end in order to present lower expenditure utilization figures during budget defence. The most technically accurate criticism is that:",
+    "options": [
+      "liabilities affect only procurement records until paid",
+      "expenditure reporting based on incomplete commitments may mislead fiscal decision-making",
+      "year-end adjustments are optional in government accounting",
+      "commitments become valid only after Auditor-General certification"
+    ],
+    "answer": 1,
+    "explanation": "Government financial reporting must reflect true obligations and commitments, not manipulated utilization figures."
+  },
+  {
+    "q": "An officer entrusted with revenue collection also performs bank reconciliation because the department is understaffed. The deepest control weakness created by this arrangement is absence of:",
+    "options": [
+      "expenditure warranting",
+      "segregation of duties over custody, recording, and verification",
+      "ministerial oversight",
+      "procurement planning"
+    ],
+    "answer": 1,
+    "explanation": "Combining collection and reconciliation functions weakens independent verification and increases fraud risk."
+  },
+  {
+    "q": "A loss of government stores occurred during transfer between two custodians, but handover records were incomplete and unsigned. In determining accountability, investigators would most likely rely heavily on:",
+    "options": [
+      "estimated market value alone",
+      "verbal explanations from junior staff",
+      "documentary evidence establishing chain of custody and responsibility",
+      "whether the items were eventually replaced informally"
+    ],
+    "answer": 2,
+    "explanation": "Custody accountability depends fundamentally on documented transfer and acceptance records."
+  },
+  {
+    "q": "A Ministry continued operating an unofficial transit account created years earlier to “simplify” contractor payments. Even though all payments appear genuine, the gravest FR concern is that the arrangement:",
+    "options": [
+      "bypasses established Treasury controls and transparency mechanisms",
+      "reduces administrative paperwork excessively",
+      "automatically converts expenditure into below-the-line items",
+      "violates procurement thresholds only where foreign contractors are involved"
+    ],
+    "answer": 0,
+    "explanation": "Unauthorized transit arrangements weaken centralized financial oversight and may conceal irregular transactions."
+  },
+  {
+    "q": "During review of monthly revenue abstracts, the Accountant-General’s office observed persistent “arrears of revenue under reconciliation” carried forward for eight consecutive months without evidence of recovery action. The MOST defensible conclusion is that:",
+    "options": [
+      "arrears become abandoned revenue only after audit certification",
+      "arrears reporting is principally statistical and does not affect accountability",
+      "the collecting ministry may defer action pending annual account preparation",
+      "prolonged unreconciled arrears may indicate weak recovery controls or possible concealment of collectible revenue"
+    ],
+    "answer": 3,
+    "explanation": "Arrears of revenue require active monitoring, reporting, and recovery efforts. Long-standing unresolved balances may signal control failure or suppressed collections."
+  },
+  {
+    "q": "A Treasury officer defended a payment arrangement in which deductions due to government were subtracted from collected revenue before remittance because “only the net position matters.” The arrangement offends the NO NET-OFF principle EXCEPT where:",
+    "options": [
+      "the Accounting Officer verbally authorizes retention",
+      "statutory authority expressly permits retention or direct deduction arrangement",
+      "the expenditure relates to revenue generation activities",
+      "the collecting officer maintains separate memorandum records"
+    ],
+    "answer": 1,
+    "explanation": "Public revenue should generally be remitted gross unless there is clear legal authority permitting deductions or retention."
+  },
+  {
+    "q": "A Ministry submitted annual reports on arrears of revenue showing substantial balances classified as “temporarily uncollectible.” However, supporting schedules omitted debtor identities and recovery actions. The gravest control weakness is NOT necessarily the size of the arrears but:",
+    "options": [
+      "absence of evidence supporting recoverability assessment and enforcement efforts",
+      "failure to obtain Auditor-General’s prior concurrence before reporting arrears",
+      "inability to classify the arrears as capital receipts",
+      "use of manual rather than electronic reporting format"
+    ],
+    "answer": 0,
+    "explanation": "Revenue arrears reporting must support accountability, traceability, and recovery oversight, not merely disclose totals."
+  },
+  {
+    "q": "An Internal Auditor declined to pre-audit a payment because the same officer initiated the procurement request, certified delivery, prepared the voucher, and maintained the store ledger. The auditor’s strongest objection relates to breach of:",
+    "options": [
+      "expenditure warranting",
+      "post-payment adjustment procedures",
+      "segregation of duties and concentration of incompatible functions",
+      "ministerial tender board composition"
+    ],
+    "answer": 2,
+    "explanation": "Combining authorization, custody, recording, and verification functions undermines internal control integrity."
+  },
+  {
+    "q": "A Ministry discovered ghost workers during payroll verification but delayed removal because “biometric validation is still ongoing.” From a public finance control perspective, the MOST immediate obligation is to:",
+    "options": [
+      "suspend doubtful salary payments pending proper validation outcome",
+      "continue payment until the next appropriation cycle concludes",
+      "transfer affected officers temporarily to suspense payroll",
+      "await directive from the Office of the Auditor-General before action"
+    ],
+    "answer": 0,
+    "explanation": "Once substantial doubt exists regarding legitimacy of payroll entries, prompt control action is required to prevent further irregular payments."
+  },
+  {
+    "q": "In reviewing procurement records, auditors observed that contract splitting occurred below approval thresholds, yet each individual contract complied procedurally with documentation requirements. The MOST sustainable audit position is that:",
+    "options": [
+      "procedural completeness cures fragmentation concerns",
+      "splitting becomes irregular only where financial loss is proven",
+      "fragmentation intended to evade approval limits undermines procurement and expenditure control",
+      "contract splitting is permissible where budget provision exists under one sub-head"
+    ],
+    "answer": 2,
+    "explanation": "Compliance with isolated documentation requirements does not legitimize deliberate circumvention of approval controls."
+  },
+  {
+    "q": "The Auditor-General queried repeated post-payment approvals granted several weeks after disbursement. The Accounting Officer argued that services were genuinely rendered. The strongest constitutional and FR concern is that:",
+    "options": [
+      "post-payment approval weakens preventive expenditure control and accountability assurance",
+      "completed service delivery automatically validates expenditure regularity",
+      "post-payment review is superior to pre-payment audit in emergency situations",
+      "audit concern should focus only on overpricing, not sequence of approval"
+    ],
+    "answer": 0,
+    "explanation": "Public finance controls are preventive as well as detective. Retroactive approvals weaken expenditure discipline."
+  },
+  {
+    "q": "A Ministry migrated fully to digital payment processing and eliminated physical vouchers. During audit review, retrieval of supporting records became impossible because access rights were poorly managed. The MOST serious implication of failed digitization control is:",
+    "options": [
+      "increased stationery savings without corresponding audit benefits",
+      "absence of physical signatures only",
+      "technology adoption itself becoming irregular under FR",
+      "inability to establish reliable audit trail and accountability evidence"
+    ],
+    "answer": 3,
+    "explanation": "Digitization improves efficiency only where integrity, access control, traceability, and record preservation are assured."
+  },
+  {
+    "q": "An Ombudsman investigation into delayed pension payments revealed that approved funds had remained idle in transit accounts for months. The Ombudsman’s intervention MOST properly overlaps with financial control because:",
+    "options": [
+      "maladministration affecting citizens may expose accountability and governance failures",
+      "Ombudsman functions replace Treasury supervision automatically",
+      "pension payments are outside audit jurisdiction once appropriated",
+      "administrative delay becomes a criminal offence automatically"
+    ],
+    "answer": 0,
+    "explanation": "Administrative injustice and weak financial administration may intersect, particularly where public entitlements are improperly delayed."
+  },
+  {
+    "q": "A revenue officer failed to report substantial uncollected fees for several years because the debtors were politically influential entities. Under FR accountability principles, the MOST damaging aspect of the conduct is NOT merely revenue loss but:",
+    "options": [
+      "conversion of arrears automatically into abandoned revenue",
+      "deliberate suppression of enforceable government claims and distortion of accountability reporting",
+      "absence of annual appropriation for debt recovery activities",
+      "failure to digitize debtor registers before enforcement"
+    ],
+    "answer": 1,
+    "explanation": "Concealing collectible revenue arrears undermines transparency, fiscal planning, and accountability."
+  },
+  {
+    "q": "The Accountant-General directed MDAs to intensify e-receipt deployment for revenue collection. Resistance from some field offices was strongest because digital systems would MOST likely reduce opportunities for:",
+    "options": [
+      "delayed warrant issuance",
+      "post-audit observations",
+      "discretionary manipulation of cash collections and unofficial receipt practices",
+      "procurement threshold approvals"
+    ],
+    "answer": 2,
+    "explanation": "Electronic revenue systems strengthen traceability and reduce manual vulnerabilities linked to diversion or under-remittance."
+  },
+  {
+    "q": "A Ministry defended delayed bank reconciliation on the basis that all payments passed post-payment audit subsequently. This defence is LEAST sustainable because:",
+    "options": [
+      "post-payment audit does not substitute for timely cash and bank control procedures",
+      "reconciliation matters only where cash shortages exist",
+      "post-payment checks extinguish Treasury oversight requirements",
+      "reconciliation is primarily an external audit responsibility"
+    ],
+    "answer": 0,
+    "explanation": "Bank reconciliation is a fundamental ongoing Treasury control independent of later audit review."
+  },
+  {
+    "q": "An Auditor-General’s inspection revealed that multiple officers shared a single system password for the GIFMIS payment platform to “speed up processing.” The MOST significant control compromise created is:",
+    "options": [
+      "inability to classify expenditure between recurrent and capital votes",
+      "breakdown of accountability attribution and authorization integrity",
+      "automatic violation of procurement thresholds",
+      "delayed retirement of standing imprests"
+    ],
+    "answer": 1,
+    "explanation": "Shared credentials destroy auditability and individual accountability over financial actions."
+  },
+  {
+    "q": "A procurement unit processed a contract award before budget provision was confirmed because supplementary appropriation was “expected shortly.” The transaction was later funded after approval. The MOST accurate interpretation is that:",
+    "options": [
+      "subsequent appropriation retrospectively regularizes prior commitment automatically",
+      "procurement planning may precede budget authority only where foreign-funded",
+      "incurring commitment ahead of lawful appropriation undermines expenditure control discipline",
+      "commitment becomes valid once contractor mobilization begins"
+    ],
+    "answer": 2,
+    "explanation": "Anticipated funding does not substitute for actual appropriation authority before commitment."
+  },
+  {
+    "q": "A Ministry classified several long-outstanding uncollectible receivables as abandoned revenue without documentary evidence of recovery attempts. The classification is MOST defective because:",
+    "options": [
+      "abandoned revenue must ordinarily follow demonstrable exhaustion of recovery procedures and proper approval process",
+      "only the Auditor-General may classify abandoned revenue",
+      "abandoned revenue may never arise under FR",
+      "all arrears older than one financial year automatically qualify as abandoned revenue"
+    ],
+    "answer": 0,
+    "explanation": "Revenue may only be treated as abandoned after proper investigation, recovery efforts, and authorization procedures."
+  },
+  {
+    "q": "A payment voucher contained evidence of approval and certification but lacked supporting invoices and receipts for supplies allegedly delivered. The strongest control concern is:",
+    "options": [
+      "expenditure classification defect only",
+      "inadequate supporting documentation for payment",
+      "absence of TB 12 entry",
+      "improper pension coding"
+    ],
+    "answer": 1,
+    "explanation": "Payment vouchers should be supported by adequate documents proving entitlement and delivery."
+  },
+  {
+    "q": "Government revenue collected in March remained outstanding and recoverable into the next financial year without lawful cancellation or write-off. The MOST appropriate classification is:",
+    "options": [
+      "below-the-line adjustment",
+      "abandoned revenue",
+      "arrears of revenue",
+      "supplementary warrant"
+    ],
+    "answer": 2,
+    "explanation": "Outstanding collectible government revenue becomes arrears of revenue."
+  },
+  {
+    "q": "During store verification exercise, several items could not be physically produced although records showed them as available in stock. The MOST immediate administrative step is likely:",
+    "options": [
+      "issuance of supplementary warrant",
+      "constitution of Board of Survey or investigation process",
+      "automatic write-off without inquiry",
+      "immediate virement adjustment"
+    ],
+    "answer": 1,
+    "explanation": "Shortages or discrepancies in stores may require investigation/Board of Survey procedures."
+  },
+  {
+    "q": "A payment for overseas tuition support of government-sponsored students was processed directly through local cash office despite existing foreign payment procedures. The strongest procedural concern is:",
+    "options": [
+      "overseas scholarship payments are ordinarily handled through approved foreign/payment channels",
+      "all overseas payments must pass through imprest accounts only",
+      "local cash offices replace foreign payment procedures permanently",
+      "payment vouchers are unnecessary for foreign payments"
+    ],
+    "answer": 0,
+    "explanation": "Foreign payments for scholarships are usually processed through approved government foreign payment arrangements."
+  },
+  {
+    "q": "An officer authorized expenditure based on expected future savings under another sub-head even though no approved virement had been issued. The strongest FR implication is:",
+    "options": [
+      "anticipated savings may not ordinarily be used without proper authority",
+      "savings automatically authorize expenditure adjustment",
+      "Vote Book entries become unnecessary once balances are expected",
+      "expenditure authority depends mainly on verbal approval"
+    ],
+    "answer": 0,
+    "explanation": "FR prohibits unauthorized use of anticipated savings without proper authority such as approved virement."
+  },
+  {
+    "q": "A revenue collector used TF 15A for collections made by an officer who was not a certified revenue collector. The strongest procedural defect is:",
+    "options": [
+      "TB 6 should have replaced TF 15A completely",
+      "TF 15 should ordinarily have been used instead",
+      "non-certified collectors issue TB 59",
+      "TF 22 authorizes all collections irrespective of collector status"
+    ],
+    "answer": 1,
+    "explanation": "TF 15 is used for collectors other than certified revenue collectors."
+  },
+  {
+    "q": "During audit inspection, several cheques issued months earlier remained unpresented while no follow-up action or reconciliation had been carried out. The MOST appropriate concept involved is:",
+    "options": [
+      "outstanding cheques",
+      "abandoned revenue",
+      "below-the-line expenditure",
+      "supplementary warrant liability"
+    ],
+    "answer": 0,
+    "explanation": "Cheques issued but not yet presented for payment are outstanding cheques."
+  },
+  {
+    "q": "A department divided a procurement requirement valued at ₦48 million into four separate contracts below approval threshold to avoid tender procedures. The strongest implication under FR/PPA is:",
+    "options": [
+      "ordinary expenditure decentralization",
+      "lawful commitment spreading",
+      "splitting of contracts to evade procurement rules",
+      "emergency procurement adjustment"
+    ],
+    "answer": 2,
+    "explanation": "Splitting contracts to evade procurement thresholds is an offence under procurement rules."
+  },
+  {
+    "q": "During monthly reconciliation, differences persisted between cashbook balance and bank statement because several direct bank charges had not been reflected in the accounts. The MOST immediate control requirement is:",
+    "options": [
+      "preparation of proper bank reconciliation statement",
+      "issuance of supplementary warrant",
+      "automatic write-off of bank differences",
+      "closure of the vote book"
+    ],
+    "answer": 0,
+    "explanation": "Bank reconciliation helps identify and explain differences between bank and cashbook balances."
+  },
+  {
+    "q": "A sub-accounting officer issued TB 6 directly to members of the public for revenue collected personally at treasury counter. The MOST accurate description of TB 6 is:",
+    "options": [
+      "revenue collector’s receipt issued by field collectors",
+      "Treasury/General Receipt issued by Treasury or Sub-Accounting Officer",
+      "imprest retirement form",
+      "register for paper money"
+    ],
+    "answer": 1,
+    "explanation": "TB 6 is the Treasury or General Receipt issued by Treasury/Sub-Accounting Officers."
+  }
+];
+
+let questions = [];
+let currentQuestion = 0;
+let answers = [];
+let timerInterval;
+let timeLeft = 45 * 60;
+let startTime;
+
+function shuffleArray(array) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function shuffleOptions(question) {
+  const optionsWithIndex = question.options.map((option, index) => ({
+    option,
+    originalIndex: index
+  }));
+
+  const shuffled = shuffleArray(optionsWithIndex);
+
+  return {
+    ...question,
+    options: shuffled.map(item => item.option),
+    answer: shuffled.findIndex(item => item.originalIndex === question.answer)
+  };
+}
+
+function buildQuestions() {
+  questions = shuffleArray(baseQuestions).map(shuffleOptions);
+  answers = Array(questions.length).fill(null);
+}
+
+function startExam() {
+  clearInterval(timerInterval);
+  timeLeft = 45 * 60;
+  currentQuestion = 0;
+
+  const name = document.getElementById('studentName').value.trim() || 'Team Catalyst';
+  document.getElementById('studentLabel').textContent = name;
+
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+
+  buildQuestions();
+  startTime = Date.now();
+  document.getElementById('timer').textContent = '45:00';
+  renderQuestion();
+  renderPalette();
+
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer() {
+  timeLeft--;
+
+  const min = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+  const sec = String(timeLeft % 60).padStart(2, '0');
+
+  document.getElementById('timer').textContent = `${min}:${sec}`;
+
+  if (timeLeft <= 0) finishExam(true);
+}
+
+function renderQuestion() {
+  const item = questions[currentQuestion];
+
+  document.getElementById('questionCounter').textContent = `${currentQuestion + 1}.`;
+  document.getElementById('questionText').textContent = item.q;
+
+  const optionsBox = document.getElementById('optionsBox');
+  optionsBox.innerHTML = '';
+
+  item.options.forEach((option, index) => {
+    const label = document.createElement('label');
+    label.className = 'option';
+
+    label.innerHTML = `
+      <input type="radio" name="option"
+      ${answers[currentQuestion] === index ? 'checked' : ''}
+      onchange="selectAnswer(${index})">
+      <span>${option}</span>
+    `;
+
+    optionsBox.appendChild(label);
+  });
+
+  document.getElementById('progressInner').style.width =
+    `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  renderPalette();
+}
+
+function selectAnswer(index) {
+  answers[currentQuestion] = index;
+  renderPalette();
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function goToQuestion(index) {
+  currentQuestion = index;
+  renderQuestion();
+}
+
+function renderPalette() {
+  const palette = document.getElementById('questionPalette');
+  palette.innerHTML = '';
+
+  questions.forEach((_, index) => {
+    const btn = document.createElement('button');
+    btn.textContent = index + 1;
+
+    if (answers[index] !== null) btn.classList.add('answered');
+    if (index === currentQuestion) btn.classList.add('current');
+
+    btn.onclick = () => goToQuestion(index);
+    palette.appendChild(btn);
+  });
+}
+
+function finishExam(auto = false) {
+  if (!auto && !confirm('Are you sure you want to finish the examination?')) return;
+
+  clearInterval(timerInterval);
+
+  const usedSeconds = Math.floor((Date.now() - startTime) / 1000);
+  let correct = 0;
+
+  questions.forEach((q, i) => {
+    if (answers[i] === q.answer) correct++;
+  });
+
+  const totalMarks = questions.length;
+  const scoreMarks = correct;
+  const percent = Math.round((scoreMarks / totalMarks) * 100);
+  const duration = `${Math.floor(usedSeconds / 60)}:${String(usedSeconds % 60).padStart(2, '0')}`;
+
+  document.getElementById('examScreen').classList.add('hidden');
+
+  const result = document.getElementById('resultScreen');
+  result.classList.remove('hidden');
+
+  result.innerHTML = `
+    <div class="header-card">
+      <h1>TEAM CATALYST</h1>
+      <h2>FCTA CBT PROMOTION MOCK EXAM</h2>
+      <div class="header-details">
+        <p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p>
+        <p><strong>Powered by:</strong> Team Catalyst</p>
+      </div>
+    </div>
+
+    <div class="card result-head">
+      <h2>Financial Regulations 2009 — CBT-FR 2</h2>
+      <h2>You have come to the end of the Examination. Thanks for trying.</h2>
+      <h2>Your score: ${percent}% &nbsp; ${scoreMarks}/${totalMarks}</h2>
+      <p><strong>Duration:</strong> ${duration}</p>
+      <h2 class="correct">
+        ${percent >= 70
+          ? 'Congratulations! You hit the 70% pass mark. Well done.'
+          : 'Keep practising. You can do better next time.'}
+      </h2>
+    </div>
+  `;
+
+  questions.forEach((q, i) => {
+    const userAnswer = answers[i];
+    const isCorrect = userAnswer === q.answer;
+
+    const div = document.createElement('div');
+    div.className = 'card review-card';
+
+    div.innerHTML = `
+      <h3>
+        ${i + 1}. ${q.q}
+        <span style="float:right">${isCorrect ? '1' : '0'} / 1 point</span>
+      </h3>
+
+      <p>Your Answer:
+        <span class="${isCorrect ? 'correct' : 'wrong'}">
+          ${isCorrect ? '✔ Correct' : '✘ Wrong'}
+        </span>
+      </p>
+
+      ${q.options.map((opt, idx) => {
+        let cls = '';
+
+        if (idx === q.answer) cls = 'correct-option';
+        if (idx === userAnswer && idx !== q.answer) cls = 'wrong-option';
+
+        return `<div class="option ${cls}">
+          ${String.fromCharCode(65 + idx)}. ${opt}
+        </div>`;
+      }).join('')}
+
+      <p><strong>Correct Answer:</strong>
+        ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}
+      </p>
+
+      <p><strong>Explanation:</strong> ${q.explanation}</p>
+    `;
+
+    result.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
